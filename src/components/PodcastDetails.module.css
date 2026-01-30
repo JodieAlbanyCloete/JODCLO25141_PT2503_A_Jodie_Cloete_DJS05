@@ -1,28 +1,83 @@
-.detailsContainer {
-  max-width: 800px; /* restrict width */
-  margin: 2rem auto; /* center on page */
-  padding: 1rem;
-  background-color: red;
+.container {
+  padding: 2rem;
 }
 
+.backButton {
+  background-color: #007bff;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+}
+
+.backButton:hover {
+  background-color: #0056b3;
+}
+
+/* Flex container: image left, info right */
+.detailsWrapper {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap; /* allow wrapping on smaller screens */
+}
+
+.image {
+  width: 250px; /* fixed width */
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1; /* fills remaining space */
+}
+
+/* Title and description */
 .title {
   font-size: 2rem;
   margin-bottom: 1rem;
 }
 
-.image {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
 .description {
-  font-size: 1rem;
+  margin-bottom: 1.5rem;
   line-height: 1.5;
-  margin-bottom: 1rem;
 }
 
-.genre {
-  font-weight: bold;
+/* Info blocks: 4 equal columns under description */
+.infoBlocks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.block {
+  background-color: #f3f3f3;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.block strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+/* Episodes */
+.episodes h2 {
+  margin-bottom: 0.5rem;
+}
+
+.episodes ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.episodes li {
+  margin-bottom: 0.5rem;
 }

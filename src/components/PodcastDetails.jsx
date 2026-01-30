@@ -26,24 +26,32 @@ export default function PodcastDetails() {
         ← Back
       </button>
 
-      <h1 className={styles.title}>{podcast.title}</h1>
-      <p className={styles.genre}>
-        <strong>Genre:</strong> {podcast.genre}
-      </p>
-      <p className={styles.description}>{podcast.description}</p>
+      <div className={styles.detailsWrapper}>
+        <img
+          src={podcast.image} // make sure your podcast object has an image property
+          alt={podcast.title}
+          className={styles.image}
+        />
 
-      {podcast.episodes && podcast.episodes.length > 0 && (
-        <div className={styles.episodes}>
-          <h2>Episodes</h2>
-          <ul>
-            {podcast.episodes.map((ep) => (
-              <li key={ep.id}>
-                <strong>{ep.title}</strong> – {ep.duration}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        <h1 className={styles.title}>{podcast.title}</h1>
+        <p className={styles.genre}>
+          <strong>Genre:</strong> {podcast.genre}
+        </p>
+        <p className={styles.description}>{podcast.description}</p>
+
+        {podcast.episodes && podcast.episodes.length > 0 && (
+          <div className={styles.episodes}>
+            <h2>Episodes</h2>
+            <ul>
+              {podcast.episodes.map((ep) => (
+                <li key={ep.id}>
+                  <strong>{ep.title}</strong> – {ep.duration}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
