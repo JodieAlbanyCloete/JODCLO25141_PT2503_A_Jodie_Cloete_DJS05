@@ -2,6 +2,7 @@ import PodcastCard from "./PodcastCard";
 import { PodcastContext } from "../context/PodcastContext";
 import styles from "./PodcastGrid.module.css";
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 
 /**
  * PodcastGrid Component
@@ -28,12 +29,17 @@ export default function PodcastGrid({ genres }) {
     );
   }
   return (
-    <>
-      <div className={styles.grid}>
-        {podcasts.map((podcast) => (
-          <PodcastCard key={podcast.id} podcast={podcast} genres={genres} />
-        ))}
-      </div>
-    </>
+    <div className={styles.grid}>
+      {podcasts.map((podcast) => (
+        // <-- Wrap PodcastCard in a Link
+        <Link
+          key={podcast.id}
+          to={`/podcasts/${podcast.id}`} // dynamic URL for each podcast
+          className={styles.link} // optional: style to remove default link styles
+        >
+          <PodcastCard podcast={podcast} genres={genres} />
+        </Link>
+      ))}
+    </div>
   );
 }
