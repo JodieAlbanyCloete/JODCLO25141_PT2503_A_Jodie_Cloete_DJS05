@@ -10,6 +10,7 @@ import PodcastGrid from "./components/PodcastGrid";
 import Pagination from "./components/Pagination";
 import styles from "./App.module.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import PodcastDetails from "./components/PodcastDetails";
 
 /**
  * Root component of the Podcast Explorer app.
@@ -25,42 +26,52 @@ export default function App() {
   }, []);
 
   return (
-    <>
-      <Router>
-        <Header />
+    <Router>
+      <Header />
 
-        <PodcastProvider initialPodcasts={podcasts}>
-          <main className={styles.main}>
-            <section className={styles.controls}>
-              <SearchBar />
-              <GenreFilter genres={genres} />
-              <SortSelect />
-            </section>
+      <PodcastProvider initialPodcasts={podcasts}>
+        <main className={styles.main}>
+          <Routes>
+            {/* Main page */}
+            <Route
+              path="/"
+              element={
+                <>
+                  <section className={styles.controls}>
+                    <SearchBar />
+                    <GenreFilter genres={genres} />
+                    <SortSelect />
+                  </section>
 
-            {loading && (
-              <div className={styles.messageContainer}>
-                <div className={styles.spinner}></div>
-                <p>Loading podcasts...</p>
-              </div>
-            )}
+                  {loading && (
+                    <div className={styles.messageContainer}>
+                      <div className={styles.spinner}></div>
+                      <p>Loading podcasts...</p>
+                    </div>
+                  )}
 
-            {error && (
-              <div className={styles.message}>
-                <div className={styles.error}>
-                  Error occurred while fetching podcasts: {error}
-                </div>
-              </div>
-            )}
+                  {error && (
+                    <div className={styles.message}>
+                      <div className={styles.error}>
+                        Error occurred while fetching podcasts: {error}
+                      </div>
+                    </div>
+                  )}
 
-            {!loading && !error && (
-              <>
-                <PodcastGrid genres={genres} />
-                <Pagination />
-              </>
-            )}
-          </main>
-        </PodcastProvider>
-      </Router>
-    </>
+                  {!loading && !error && (
+                    <>
+                      <PodcastGrid genres={genres} />
+                      <Pagination />
+                    </>
+                  )}
+                </>
+              }
+            />
+            Podcast details page
+            <Route path="/podcasts/:id" element={<PodcastDetails />} />
+          </Routes>
+        </main>
+      </PodcastProvider>
+    </Router>
   );
 }

@@ -1,0 +1,28 @@
+.detailsContainer {
+  max-width: 800px; /* restrict width */
+  margin: 2rem auto; /* center on page */
+  padding: 1rem;
+  background-color: red;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.genre {
+  font-weight: bold;
+}
