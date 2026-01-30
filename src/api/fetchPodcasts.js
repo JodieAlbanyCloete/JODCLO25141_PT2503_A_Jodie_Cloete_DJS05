@@ -24,7 +24,12 @@ export async function fetchPodcasts(setPodcasts, setError, setLoading) {
   }
 }
 
-export async function fetchSinglePodcast(setPodcasts, setError, setLoading) {
+export async function fetchSinglePodcast(
+  id,
+  setPodcasts,
+  setError,
+  setLoading,
+) {
   try {
     const res = await fetch(`https://podcast-api.netlify.app/id/${id}`);
     if (!res.ok) throw new Error(`${res.status}`);

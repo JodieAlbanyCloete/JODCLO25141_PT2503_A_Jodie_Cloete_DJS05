@@ -2,6 +2,8 @@ import { useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { PodcastContext } from "../context/PodcastContext";
 import styles from "./PodcastDetails.module.css";
+import { formatDate } from "../utils/formatDate";
+import PodcastSeasonsPreview from "./PodcastSeasonsPreview";
 
 export default function PodcastDetails() {
   const { id } = useParams();
@@ -53,7 +55,7 @@ export default function PodcastDetails() {
               </div>
               <div className={styles.block}>
                 <strong>Last Updated</strong>
-                <p>{podcast.updated}</p>
+                <p>{formatDate(podcast.updated)}</p>
               </div>
               <div className={styles.block}>
                 <strong>Total Seasons</strong>
@@ -64,23 +66,10 @@ export default function PodcastDetails() {
                 <p>{podcast.totalEpisodes}</p>
               </div>
             </div>
-
-            {/* Episodes list */}
-            {podcast.episodes && podcast.episodes.length > 0 && (
-              <div className={styles.episodes}>
-                <h2>Episodes</h2>
-                <ul>
-                  {podcast.episodes.map((ep) => (
-                    <li key={ep.id}>
-                      <strong>{ep.title}</strong> – {ep.duration}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
       </div>
+      <PodcastSeasonsPreview />
     </div>
   );
 }
