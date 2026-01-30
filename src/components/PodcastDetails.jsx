@@ -49,15 +49,15 @@ export default function PodcastDetails() {
             <div className={styles.infoBlocks}>
               <div className={styles.block}>
                 <strong>Genre</strong>
-                <p>{podcast.genre}</p>
+                <p>{podcast.genres}</p>
               </div>
               <div className={styles.block}>
                 <strong>Last Updated</strong>
-                <p>{podcast.lastUpdated}</p>
+                <p>{podcast.updated}</p>
               </div>
               <div className={styles.block}>
                 <strong>Total Seasons</strong>
-                <p>{podcast.totalSeasons}</p>
+                <p>{podcast.seasons}</p>
               </div>
               <div className={styles.block}>
                 <strong>Total Episodes</strong>
