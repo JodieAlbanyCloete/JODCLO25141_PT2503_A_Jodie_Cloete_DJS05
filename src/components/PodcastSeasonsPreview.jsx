@@ -25,14 +25,27 @@ export default function PodcastSeasonsPreview() {
 
   return (
     <div>
-      <h2>Seasons</h2>
+      <h2>Current Season</h2>
 
       <div>
         {seasons.map((season) => (
-          <div key={season.id}>
+          <div key={season.season}>
             <img src={season.image} alt={season.title} />
             <h3>{season.title}</h3>
             <p>{season.episodes.length} episodes</p>
+
+            <ul>
+              {season.episodes.map((ep) => (
+                <li key={`${season.season}-${ep.episode}`}>
+                  <strong>Episode {ep.episode}:</strong> {ep.title}
+                  <p>
+                    {ep.description.length > 150
+                      ? ep.description.slice(0, 150) + "..."
+                      : ep.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
