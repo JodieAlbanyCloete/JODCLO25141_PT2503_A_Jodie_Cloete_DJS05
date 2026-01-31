@@ -1,0 +1,41 @@
+.seasons-container {
+  padding: 1rem;
+}
+
+.season {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.seasonImage {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+  flex-shrink: 0; /* prevent image from shrinking */
+}
+
+.season-content h3 {
+  margin-top: 0;
+}
+
+.episode {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .season {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .season-image {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .season-content {
+    text-align: center;
+  }
+}

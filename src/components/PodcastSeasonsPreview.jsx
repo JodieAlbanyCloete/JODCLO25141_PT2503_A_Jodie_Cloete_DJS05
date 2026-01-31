@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { fetchSinglePodcast } from "../api/fetchPodcasts";
 import { useEffect } from "react";
+import styles from "./PodcastSeasonsPreview.module.css";
 
 export default function PodcastSeasonsPreview() {
   const { id } = useParams();
@@ -24,13 +25,17 @@ export default function PodcastSeasonsPreview() {
   if (!seasons.length) return <p>No seasons available</p>;
 
   return (
-    <div>
+    <div className={styles.seasonsBox}>
       <h2>Current Season</h2>
 
-      <div>
+      <div className={styles.seasonsContent}>
         {seasons.map((season) => (
           <div key={season.season}>
-            <img src={season.image} alt={season.title} />
+            <img
+              src={season.image}
+              alt={season.title}
+              className={styles.seasonImage}
+            />
             <h3>{season.title}</h3>
             <p>{season.episodes.length} episodes</p>
 
